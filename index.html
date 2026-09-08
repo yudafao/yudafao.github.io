@@ -3,471 +3,1794 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>mohammad | profile</title>
+    <title>yudafa - Member Profile</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;600;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-deep: #020203;
-            --accent: #73D6FF;
-            --glass: rgba(255, 255, 255, 0.02);
-            --glass-border: rgba(115, 214, 255, 0.12);
-            --neon-blue: rgba(115, 214, 255, 0.6);
-            --danger: #ff003c;
-            --ease: cubic-bezier(0.23, 1, 0.32, 1);
+            --primary: #FEDAE4;
+            --primary-dark: #f5b9cb;
+            --primary-deep: #b35674;
+            --secondary: #fce4ec;
+            --bg: #fffafc;
+            --panel-bg: #ffffff;
+            --panel-header: #fff1f5;
+            --row-alt: #fdf5f7;
+            --border-color: #f6dbe2;
+            --text-main: #4a4448;
+            --text-muted: #8c8288;
         }
 
-        * { cursor: none; }
-
-        body {
-            margin: 0; background-color: var(--bg-deep); color: white;
-            font-family: 'Inter', sans-serif; height: 100vh; overflow: hidden;
+        /* --- THEME OVERRIDES FOR 'trans' CHEAT CODE (PRIMARY: #01D1FF, SECONDARY: #FFA5B7) --- */
+        body.trans-theme {
+            --primary: #01D1FF;
+            --primary-dark: #00b6de;
+            --primary-deep: #007794;
+            --secondary: #FFA5B7;
+            --bg: #f5fcff;
+            --panel-bg: #ffffff;
+            --panel-header: #eefbff;
+            --row-alt: #f3faff;
+            --border-color: #bde7fa;
+            --text-main: #2b3a42;
+            --text-muted: #728994;
         }
 
-        /* --- CUSTOM CURSOR --- */
-        #cursor {
-            position: fixed; top: 0; left: 0; width: 20px; height: 20px;
-            border: 1px solid var(--accent); border-radius: 50%;
-            transform: translate(-50%, -50%); pointer-events: none; z-index: 9999;
-            transition: width 0.2s, height 0.2s, background 0.2s;
-            mix-blend-mode: difference;
-        }
-        #cursor-dot {
-            position: fixed; top: 0; left: 0; width: 4px; height: 4px;
-            background: var(--accent); border-radius: 50%;
-            transform: translate(-50%, -50%); pointer-events: none; z-index: 10000;
-        }
-        body.hovering #cursor { width: 50px; height: 50px; background: rgba(115, 214, 255, 0.15); border-color: transparent; backdrop-filter: invert(1); }
-
-        /* --- BACKGROUND LAYERS --- */
-        #nebula {
-            position: fixed; inset: 0; z-index: 0; pointer-events: none;
-            background: 
-                radial-gradient(circle at 10% 20%, rgba(115, 214, 255, 0.08), transparent 45%),
-                radial-gradient(circle at 90% 80%, rgba(56, 189, 248, 0.05), transparent 40%);
-            filter: blur(80px); animation: nebula-pulse 15s infinite alternate ease-in-out;
-        }
-        @keyframes nebula-pulse { 0% { opacity: 0.5; transform: scale(1); } 100% { opacity: 1; transform: scale(1.1); } }
-
-        .data-fragment {
-            position: fixed; font-family: 'JetBrains Mono'; font-size: 10px; 
-            color: rgba(115, 214, 255, 0.2); user-select: none; pointer-events: none; z-index: 0;
-            animation: float-up linear infinite;
-        }
-        @keyframes float-up { from { transform: translateY(100vh); opacity: 0; } 50% { opacity: 0.5; } to { transform: translateY(-10vh); opacity: 0; } }
-
-        .noise {
-            position: fixed; inset: 0; z-index: 2; pointer-events: none; opacity: 0.04;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        * {
+            box-sizing: border-box;
+            cursor: default;
         }
 
-        /* --- UI ELEMENTS --- */
-        nav {
-            position: fixed; top: 0; left: 0; width: 100%; padding: 40px 60px;
-            display: flex; justify-content: space-between; align-items: center;
-            z-index: 100; pointer-events: auto; box-sizing: border-box;
-        }
-        .nav-item { 
-            font-family: 'JetBrains Mono'; font-size: 12px; text-transform: uppercase; 
-            letter-spacing: 2px; opacity: 0.8; text-shadow: 0 0 10px rgba(115, 214, 255, 0.3);
+        a, button, .clickable {
             cursor: pointer;
         }
 
-        /* --- SCROLLER --- */
-        .main-scroller {
-            height: 100vh; overflow-y: scroll; scroll-snap-type: y mandatory;
-            scroll-behavior: smooth; position: relative; z-index: 10;
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: Tahoma, Verdana, Arial, sans-serif;
+            font-size: 12px;
+            line-height: 1.4;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
         }
-        .main-scroller::-webkit-scrollbar { width: 0; }
 
-        .section {
-            height: 100vh; display: flex; justify-content: center; align-items: center;
-            scroll-snap-align: center; perspective: 2000px;
-        }
-
-        /* --- FLASHCARD --- */
-        .flashcard {
-            background: var(--glass); backdrop-filter: blur(16px);
-            padding: 80px; width: 90%; max-width: 700px; border-radius: 12px;
-            border: 1px solid transparent; 
-            box-shadow: 0 30px 90px rgba(0,0,0,0.7);
-            transform-style: preserve-3d; opacity: 0; transform: translateY(30px);
-            transition: opacity 0.6s, transform 0.6s;
+        /* --- 2014 TOP NAVIGATION BAR --- */
+        .forum-nav {
+            background: linear-gradient(180deg, #ffffff 0%, #fff3f6 100%);
+            border-bottom: 3px solid var(--primary-dark);
+            box-shadow: 0 2px 8px rgba(220, 150, 175, 0.12);
             position: relative;
+            z-index: 50;
+        }
+        body.trans-theme .forum-nav {
+            background: linear-gradient(180deg, #ffffff 0%, #eaf8ff 100%);
+            border-bottom: 3px solid var(--primary);
+            box-shadow: 0 2px 8px rgba(1, 209, 255, 0.18);
+        }
+        .nav-inner {
+            max-width: 1060px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 15px;
+            height: 48px;
+        }
+        .nav-logo {
+            font-size: 17px;
+            font-weight: bold;
+            color: var(--text-main);
+            letter-spacing: 0.5px;
+            text-transform: lowercase;
+        }
+        .nav-logo span {
+            color: var(--primary-deep);
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .nav-links li a {
+            color: #7d7278;
+            text-decoration: none;
+            padding: 15px 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: bold;
+            font-size: 11px;
+            text-transform: uppercase;
+            border-right: 1px solid #fae8ed;
+            transition: 0.15s ease;
+        }
+        body.trans-theme .nav-links li a {
+            border-right-color: #e0f4ff;
+        }
+        .nav-links li a:hover, .nav-links li.active a {
+            background: var(--primary);
+            color: var(--primary-deep);
+        }
+        body.trans-theme .nav-links li a:hover, 
+        body.trans-theme .nav-links li.active a {
+            color: #004d61;
         }
 
-        .flashcard::after {
-            content: ""; position: absolute; inset: 0; border-radius: 12px; padding: 1px;
-            background: linear-gradient(45deg, transparent 40%, rgba(115, 214, 255, 0.5), transparent 60%);
-            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor; mask-composite: exclude;
-            pointer-events: none; animation: border-flow 4s linear infinite;
-            background-size: 200% 200%;
+        /* Messages Pulse Badge */
+        .msg-badge {
+            background: #e24976;
+            color: #ffffff;
+            font-size: 9px;
+            font-weight: bold;
+            padding: 1px 5px;
+            border-radius: 10px;
+            margin-left: 2px;
+            animation: pulse-dot 1.6s infinite;
         }
-        @keyframes border-flow { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
-        
-        .section.active .flashcard { opacity: 1; transform: translateY(0); }
-        .section.active .flashcard.glitch-in { animation: glitch-reveal 0.4s forwards; }
-
-        @keyframes glitch-reveal {
-            0% { clip-path: inset(50% 0 50% 0); transform: scale(0.9) skew(10deg); filter: invert(1); }
-            100% { clip-path: inset(0 0 0 0); }
+        body.trans-theme .msg-badge {
+            background: var(--secondary);
+            color: #ffffff;
+            box-shadow: 0 0 5px rgba(255, 165, 183, 0.6);
+        }
+        @keyframes pulse-dot {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 rgba(226, 73, 118, 0.4); }
+            50% { transform: scale(1.15); box-shadow: 0 0 8px rgba(226, 73, 118, 0.7); }
         }
 
-        h1 {
-            font-size: 5rem; margin: 0; font-weight: 900; letter-spacing: -3px;
-            background: linear-gradient(to bottom, #fff, var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-            transform: translateZ(30px); cursor: pointer;
+        /* --- BREADCRUMB --- */
+        .breadcrumb-bar {
+            max-width: 1060px;
+            margin: 14px auto 0;
+            padding: 7px 14px;
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 11px;
+            color: var(--text-muted);
+            box-shadow: 0 1px 3px rgba(200, 140, 160, 0.05);
         }
-        
-        .typewriter {
-            font-family: 'JetBrains Mono'; font-size: 1.1rem; color: rgba(255,255,255,0.7);
-            margin-top: 20px; min-height: 1.6em; transform: translateZ(20px);
+        .breadcrumb-bar a {
+            color: var(--primary-deep);
+            text-decoration: none;
         }
-        .cursor-blink { display: inline-block; width: 8px; height: 1.2em; background: var(--accent); animation: blink-cursor 1s infinite; vertical-align: middle; }
-        @keyframes blink-cursor { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
-
-        /* --- BUTTONS --- */
-        .btn-group { margin-top: 40px; display: flex; flex-direction: column; gap: 12px; transform: translateZ(25px); }
-        
-        .action-btn {
-            background: rgba(255,255,255,0.02); border: 1px solid var(--glass-border);
-            padding: 22px 30px; color: white; cursor: pointer; text-align: left;
-            display: flex; justify-content: space-between; align-items: center;
-            transition: background 0.3s, border-color 0.3s, box-shadow 0.3s; border-radius: 6px; text-decoration: none;
+        .breadcrumb-bar a:hover {
+            text-decoration: underline;
         }
-        .action-btn:hover { 
-            background: rgba(115, 214, 255, 0.05); 
-            border-color: var(--accent);
-            box-shadow: 0 0 15px rgba(115, 214, 255, 0.2);
+
+        /* --- MAIN FORUM WRAPPER --- */
+        .forum-container {
+            max-width: 1060px;
+            margin: 14px auto 35px;
         }
-        
-        .scroll-down {
-            margin-top: 50px; background: none; border: none; color: rgba(115, 214, 255, 0.4);
-            font-size: 1.5rem; cursor: pointer; transition: 0.3s; animation: bounce 2s infinite;
+        .profile-layout {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 14px;
         }
-        .scroll-down:hover { color: var(--accent); text-shadow: 0 0 10px var(--accent); }
-        @keyframes bounce { 0%, 100% {transform: translateY(0);} 50% {transform: translateY(10px);} }
 
-        /* --- REPUTATION --- */
-        .review-card {
-            background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border);
-            padding: 25px; border-radius: 8px; position: relative; transition: 0.3s; cursor: pointer;
+        /* --- SIDEBAR PROFILE CARD --- */
+        .profile-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
         }
-        .review-card:hover { border-color: var(--accent); transform: scale(1.02); box-shadow: 0 0 15px rgba(115, 214, 255, 0.15); }
-        .review-text { font-size: 1.1rem; font-style: italic; opacity: 0.9; display: block; margin-bottom: 8px; }
-        .review-author { font-family: 'JetBrains Mono'; font-size: 0.75rem; color: var(--accent); text-decoration: none; opacity: 0.8; }
-        .review-author:hover { text-decoration: underline; opacity: 1; }
-
-        /* --- OVERLAYS --- */
-        .overlay {
-            display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.95);
-            z-index: 2000; overflow-y: auto; backdrop-filter: blur(20px);
-            animation: fadeIn 0.4s var(--ease); cursor: auto;
+        .panel {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(220, 150, 175, 0.08);
+            transition: border-color 0.3s;
         }
-        .overlay * { cursor: auto; }
-        .overlay .close-btn { cursor: pointer; }
-
-        @keyframes fadeIn { from { opacity: 0; transform: scale(0.98); } to { opacity: 1; transform: scale(1); } }
-        .overlay-content { max-width: 1200px; margin: 80px auto; padding: 40px; }
-        .overlay-header { display: flex; justify-content: space-between; border-bottom: 1px solid var(--glass-border); padding-bottom: 20px; margin-bottom: 40px; }
-        .overlay-title { font-size: 3rem; font-weight: 800; margin: 0; color: var(--accent); }
-        .close-btn { background: transparent; border: 1px solid var(--glass-border); color: white; padding: 10px 24px; border-radius: 100px; cursor: pointer; transition: 0.3s; }
-        .close-btn:hover { background: var(--accent); color: black; box-shadow: 0 0 15px var(--accent); }
-
-        .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
-        .info-card { background: rgba(255,255,255,0.03); padding: 35px; border-radius: 12px; border: 1px solid var(--glass-border); transition: 0.3s; }
-        .info-card:hover { border-color: var(--accent); transform: translateY(-5px); box-shadow: 0 10px 30px rgba(115, 214, 255, 0.1); }
-        .card-title { font-size: 1.4rem; font-weight: 700; margin-bottom: 10px; color: var(--accent); }
-        .card-desc { font-size: 0.95rem; opacity: 0.6; line-height: 1.6; }
-
-        /* --- RANKING LISTS --- */
-        .hidden-list { margin-top: 15px; font-family: 'JetBrains Mono'; font-size: 0.9rem; line-height: 1.8; color: #fff; }
-        .click-hint { color: var(--accent) !important; font-weight: bold; margin-top: 10px; display: block; }
-
-        .particle {
-            position: absolute; width: 4px; height: 4px; background: var(--accent); border-radius: 50%;
-            pointer-events: none; animation: pop 0.6s ease-out forwards;
+        .panel-header {
+            background: linear-gradient(180deg, #ffffff 0%, var(--panel-header) 100%);
+            border-bottom: 1px solid var(--border-color);
+            padding: 9px 13px;
+            font-weight: bold;
+            font-size: 11px;
+            text-transform: uppercase;
+            color: var(--primary-deep);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
         }
-        @keyframes pop { to { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
+        .panel-body {
+            padding: 14px;
+        }
 
-        @media (max-width: 768px) {
-            .flashcard { padding: 40px; width: 85%; }
-            h1 { font-size: 3rem; }
-            #cursor, #cursor-dot { display: none; }
-            * { cursor: auto; }
-            nav { padding: 25px 30px; }
+        .avatar-wrap {
+            text-align: center;
+            margin-bottom: 12px;
+        }
+        .avatar-box {
+            width: 130px;
+            height: 130px;
+            margin: 0 auto;
+            border: 3px solid var(--primary);
+            outline: 1px solid #f2cad6;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-radius: 4px;
+            box-shadow: 0 3px 8px rgba(220, 150, 175, 0.15);
+        }
+        body.trans-theme .avatar-box {
+            border-color: var(--primary);
+            outline-color: var(--secondary);
+            box-shadow: 0 3px 8px rgba(1, 209, 255, 0.2);
+        }
+        .avatar-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .user-status {
+            display: inline-block;
+            margin-top: 8px;
+            background: #eefbf3;
+            color: #2e8857;
+            border: 1px solid #c7ecd5;
+            padding: 2px 8px;
+            font-size: 10px;
+            font-weight: bold;
+            border-radius: 3px;
+        }
+        .username-title {
+            text-align: center;
+            margin-top: 6px;
+        }
+        .username-title h2 {
+            margin: 0;
+            font-size: 18px;
+            color: var(--text-main);
+        }
+        .user-badge {
+            display: inline-block;
+            margin-top: 4px;
+            background: linear-gradient(180deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: #632236;
+            font-weight: bold;
+            font-size: 11px;
+            padding: 3px 10px;
+            border-radius: 3px;
+            text-shadow: none;
+            border: 1px solid #f0b5c6;
+            letter-spacing: 1px;
+        }
+        body.trans-theme .user-badge {
+            background: linear-gradient(180deg, #01D1FF 0%, #FFA5B7 100%);
+            color: #ffffff;
+            border-color: #01D1FF;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .stats-table {
+            width: 100%;
+            margin-top: 12px;
+            border-collapse: collapse;
+            font-size: 11px;
+        }
+        .stats-table td {
+            padding: 5px 2px;
+            border-bottom: 1px dashed var(--border-color);
+        }
+        .stats-table td:last-child {
+            text-align: right;
+            font-weight: bold;
+            color: var(--text-main);
+        }
+
+        /* --- FORUM BUTTONS --- */
+        .btn-forum {
+            background: linear-gradient(180deg, #ffffff 0%, #fff1f5 100%);
+            border: 1px solid #f1ccd7;
+            color: var(--text-main);
+            padding: 6px 12px;
+            font-size: 11px;
+            font-weight: bold;
+            border-radius: 4px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            transition: 0.15s ease;
+        }
+        body.trans-theme .btn-forum {
+            background: linear-gradient(180deg, #ffffff 0%, #edf9ff 100%);
+            border-color: #bde7fa;
+        }
+        .btn-forum:hover {
+            background: #fff7fa;
+            border-color: var(--primary-dark);
+            color: var(--primary-deep);
+        }
+        .btn-primary-forum {
+            background: linear-gradient(180deg, #ffffff 0%, var(--primary) 100%);
+            border: 1px solid #f2cad6;
+            color: #632236;
+            font-weight: bold;
+        }
+        body.trans-theme .btn-primary-forum {
+            border-color: #01D1FF;
+            color: #003644;
+        }
+        .btn-primary-forum:hover {
+            background: linear-gradient(180deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: #4a1524;
+        }
+        body.trans-theme .btn-primary-forum:hover {
+            color: #00222b;
+        }
+
+        /* --- CONTENT AREA & TABS --- */
+        .profile-tabs {
+            display: flex;
+            gap: 4px;
+            border-bottom: 2px solid var(--primary-dark);
+            padding-left: 6px;
+        }
+        body.trans-theme .profile-tabs {
+            border-bottom-color: var(--primary);
+        }
+        .tab-item {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-bottom: none;
+            padding: 8px 16px;
+            color: var(--text-muted);
+            font-size: 11px;
+            font-weight: bold;
+            border-radius: 4px 4px 0 0;
+            text-decoration: none;
+            transition: 0.15s ease;
+        }
+        .tab-item:hover {
+            background: #fff8fa;
+            color: var(--primary-deep);
+        }
+        body.trans-theme .tab-item:hover {
+            background: #eefaff;
+        }
+        .tab-item.active {
+            background: var(--panel-bg);
+            color: var(--primary-deep);
+            border-color: var(--primary-dark);
+            border-bottom: 2px solid var(--panel-bg);
+            margin-bottom: -2px;
+            box-shadow: inset 0 2px 0 var(--primary-dark);
+        }
+        body.trans-theme .tab-item.active {
+            border-color: var(--primary);
+            box-shadow: inset 0 2px 0 var(--primary);
+        }
+
+        .tab-content-panel {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-top: none;
+            padding: 16px;
+            border-radius: 0 0 5px 5px;
+            box-shadow: 0 2px 6px rgba(220, 150, 175, 0.08);
+        }
+
+        /* --- BBCODE & THREAD POST STYLING --- */
+        .post-block {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            margin-bottom: 14px;
+            overflow: hidden;
+        }
+        .post-block-title {
+            background: linear-gradient(180deg, #ffffff 0%, var(--panel-header) 100%);
+            border-bottom: 1px solid var(--border-color);
+            padding: 7px 12px;
+            font-weight: bold;
+            font-size: 11px;
+            color: var(--primary-deep);
+            display: flex;
+            justify-content: space-between;
+        }
+        .post-inner {
+            padding: 13px;
+        }
+
+        .bb-quote {
+            background: #fff8fa;
+            border: 1px solid #fae1e8;
+            border-left: 3px solid var(--primary-dark);
+            padding: 9px 12px;
+            margin: 8px 0;
+            font-style: italic;
+            color: var(--text-main);
+            border-radius: 2px;
+        }
+        body.trans-theme .bb-quote {
+            background: #f0faff;
+            border-color: #d6f2ff;
+            border-left-color: var(--primary);
+        }
+        .bb-quote .quote-author {
+            font-style: normal;
+            font-weight: bold;
+            font-size: 10px;
+            color: var(--primary-deep);
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        .tag-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 6px;
+            margin-top: 8px;
+        }
+        .tag-cell {
+            background: #fff9fb;
+            border: 1px solid #fae3ea;
+            padding: 6px 9px;
+            border-radius: 3px;
+            font-size: 11px;
+            color: var(--text-main);
+        }
+        body.trans-theme .tag-cell {
+            background: #f7fcff;
+            border-color: #d8f1fc;
+        }
+        .tag-cell i {
+            color: var(--primary-deep);
+            margin-right: 5px;
+        }
+
+        .sig-container {
+            margin-top: 20px;
+            padding-top: 10px;
+            border-top: 1px dashed var(--border-color);
+            color: var(--text-muted);
+            font-size: 11px;
+        }
+        .sig-container .sig-title {
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #b08d98;
+            margin-bottom: 6px;
+        }
+
+        /* ===================================================
+           WINDOWS VISTA / 7 AERO WINDOWS
+           =================================================== */
+        .home-view, .inbox-view {
+            display: none;
+            max-width: 820px;
+            margin: 10px auto;
+        }
+
+        .vista-window {
+            background: rgba(254, 218, 228, 0.45);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            outline: 1px solid rgba(179, 86, 116, 0.3);
+            border-radius: 8px 8px 6px 6px;
+            box-shadow: 
+                0 18px 38px rgba(179, 86, 116, 0.18),
+                inset 0 1px 0 rgba(255, 255, 255, 0.95),
+                inset 1px 0 0 rgba(255, 255, 255, 0.6),
+                inset -1px 0 0 rgba(255, 255, 255, 0.6);
+            overflow: hidden;
+        }
+        body.trans-theme .vista-window {
+            background: rgba(1, 209, 255, 0.25);
+            outline-color: rgba(1, 148, 181, 0.35);
+            box-shadow: 0 18px 38px rgba(1, 148, 181, 0.18);
+        }
+
+        .vista-titlebar {
+            height: 34px;
+            padding: 0 8px 0 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            background: linear-gradient(180deg, 
+                rgba(255, 255, 255, 0.75) 0%, 
+                rgba(254, 218, 228, 0.55) 45%, 
+                rgba(245, 185, 203, 0.35) 50%, 
+                rgba(255, 235, 241, 0.6) 100%);
+            border-bottom: 1px solid rgba(179, 86, 116, 0.2);
+            user-select: none;
+        }
+        body.trans-theme .vista-titlebar {
+            background: linear-gradient(180deg, 
+                rgba(255, 255, 255, 0.85) 0%, 
+                rgba(1, 209, 255, 0.45) 45%, 
+                rgba(255, 165, 183, 0.45) 50%, 
+                rgba(235, 250, 255, 0.7) 100%);
+            border-bottom-color: rgba(1, 148, 181, 0.25);
+        }
+
+        .vista-title-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            color: #3b2a30;
+            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.9);
+        }
+        .vista-title-left i {
+            color: var(--primary-deep);
+            font-size: 13px;
+        }
+
+        .vista-controls {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .vista-btn {
+            width: 28px;
+            height: 20px;
+            border-radius: 3px;
+            border: 1px solid rgba(0, 0, 0, 0.25);
+            background: linear-gradient(180deg, 
+                rgba(255, 255, 255, 0.9) 0%, 
+                rgba(254, 218, 228, 0.6) 50%, 
+                rgba(245, 185, 203, 0.7) 100%);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 9px;
+            color: #4a4448;
+            outline: none;
+            padding: 0;
+            transition: all 0.1s ease;
+        }
+        body.trans-theme .vista-btn {
+            background: linear-gradient(180deg, #ffffff 0%, #c4f1ff 50%, #9be4fc 100%);
+        }
+        .vista-btn:hover {
+            background: linear-gradient(180deg, #ffffff 0%, var(--primary) 100%);
+            border-color: var(--primary-deep);
+            box-shadow: 0 0 6px rgba(245, 185, 203, 0.8);
+        }
+        .vista-btn.close {
+            width: 44px;
+            background: linear-gradient(180deg, #fbc4d4 0%, #e2718e 50%, #c94f6f 100%);
+            color: white;
+            border-color: #962846;
+            text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.3);
+        }
+        body.trans-theme .vista-btn.close {
+            background: linear-gradient(180deg, #ffb3c1 0%, #ff708d 50%, #d83d60 100%);
+        }
+        .vista-btn.close:hover {
+            background: linear-gradient(180deg, #ff9eb9 0%, #e84c74 50%, #b81e46 100%);
+            box-shadow: 0 0 8px rgba(232, 76, 116, 0.6);
+        }
+
+        .vista-body-frame {
+            margin: 0 4px 4px 4px;
+            background: #ffffff;
+            border: 1px solid #e8cad4;
+            border-radius: 4px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        body.trans-theme .vista-body-frame {
+            border-color: #bde7fa;
+        }
+
+        .vista-toolbar {
+            background: linear-gradient(180deg, #ffffff 0%, #fff2f6 100%);
+            border-bottom: 1px solid #f3d4de;
+            padding: 6px 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            color: #6d6268;
+        }
+        body.trans-theme .vista-toolbar {
+            background: linear-gradient(180deg, #ffffff 0%, #eefaff 100%);
+            border-bottom-color: #d8f1fc;
+        }
+
+        .vista-address-bar {
+            flex: 1;
+            background: #ffffff;
+            border: 1px solid #e5bac8;
+            border-radius: 3px;
+            padding: 3px 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            font-size: 11px;
+            color: #4a4448;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.05);
+        }
+        body.trans-theme .vista-address-bar {
+            border-color: #bde7fa;
+        }
+        .vista-address-bar i {
+            color: var(--primary-deep);
+        }
+
+        .vista-content-grid {
+            display: grid;
+            grid-template-columns: 210px 1fr;
+            min-height: 380px;
+        }
+
+        .vista-left-panel {
+            background: linear-gradient(180deg, #fff7fa 0%, #fff1f5 100%);
+            border-right: 1px solid #f3d4de;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        body.trans-theme .vista-left-panel {
+            background: linear-gradient(180deg, #f7fcff 0%, #eef9ff 100%);
+            border-right-color: #d6effc;
+        }
+
+        .vista-groupbox {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 10px;
+            box-shadow: 0 1px 3px rgba(220, 150, 175, 0.06);
+        }
+
+        .vista-groupbox-title {
+            font-weight: bold;
+            font-size: 10px;
+            text-transform: uppercase;
+            color: var(--primary-deep);
+            border-bottom: 1px dashed var(--border-color);
+            padding-bottom: 4px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .vista-links-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .vista-links-list li a {
+            color: #5a4f54;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            padding: 2px 4px;
+            border-radius: 2px;
+        }
+        .vista-links-list li a:hover {
+            background: #fff0f4;
+            color: var(--primary-deep);
+        }
+        body.trans-theme .vista-links-list li a:hover {
+            background: #e8f7ff;
+        }
+
+        .vista-main-stage {
+            padding: 16px 20px;
+            background: #ffffff;
+            overflow-y: auto;
+        }
+
+        .vista-hero {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 16px;
+        }
+        .vista-hero-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #ffffff 0%, var(--primary) 100%);
+            border: 2px solid var(--primary-dark);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--primary-deep);
+            box-shadow: 0 4px 12px rgba(220, 150, 175, 0.2);
+        }
+        .vista-hero-text h1 {
+            margin: 0;
+            font-size: 18px;
+            color: #3b2a30;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+        }
+        .vista-hero-text p {
+            margin: 2px 0 0 0;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .vista-section-card {
+            background: #fffcfd;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            padding: 12px 14px;
+            margin-bottom: 12px;
+        }
+        body.trans-theme .vista-section-card {
+            background: #fbfdff;
+        }
+        .vista-section-card h4 {
+            margin: 0 0 6px 0;
+            color: var(--primary-deep);
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* --- PINS GRID & TINT --- */
+        .pins-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            gap: 10px;
+            margin-top: 8px;
+        }
+        .pin-item {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            background: #fff0f5;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(220, 150, 175, 0.12);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .pin-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0 4px 10px rgba(179, 86, 116, 0.2);
+            border-color: var(--primary-dark);
+        }
+        .pin-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            pointer-events: none;
+        }
+        .pin-item::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-color: #FDD2E7;
+            opacity: 0.20;
+            pointer-events: none;
+            transition: opacity 0.15s ease;
+        }
+        .pins-grid .pin-item:first-child::after,
+        .pins-grid .pin-item:last-child::after {
+            opacity: 0.30;
+        }
+        .pin-item:hover::after {
+            opacity: 0.08 !important;
+        }
+
+        .vista-statusbar {
+            background: linear-gradient(180deg, #ffffff 0%, #fff3f6 100%);
+            border-top: 1px solid #f3d4de;
+            padding: 4px 10px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            color: #8c8288;
+        }
+        body.trans-theme .vista-statusbar {
+            background: linear-gradient(180deg, #ffffff 0%, #eefaff 100%);
+            border-top-color: #d8f1fc;
+        }
+
+        /* --- LIGHTBOX --- */
+        .lightbox-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(40, 25, 32, 0.65);
+            backdrop-filter: blur(3px);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            cursor: pointer;
+        }
+        .lightbox-container {
+            position: relative;
+            max-width: 85vw;
+            max-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid var(--primary-dark);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            cursor: default;
+            animation: zoomIn 0.2s ease-out;
+            background: #fff;
+        }
+        @keyframes zoomIn {
+            from { transform: scale(0.92); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .lightbox-container img {
+            max-width: 85vw;
+            max-height: 85vh;
+            display: block;
+            object-fit: contain;
+        }
+        .lightbox-container::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-color: #FDD2E7;
+            opacity: 0.20;
+            pointer-events: none;
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 30px;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid var(--border-color);
+            color: var(--primary-deep);
+            border-radius: 50%;
+            font-size: 14px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 2;
+            transition: all 0.15s ease;
+        }
+        .lightbox-close:hover {
+            background: var(--primary);
+            color: #000;
+            transform: scale(1.1);
+        }
+
+        /* --- CONTACT MODAL --- */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(80, 50, 60, 0.35);
+            backdrop-filter: blur(2px);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-box {
+            background: #ffffff;
+            border: 2px solid var(--primary-dark);
+            border-radius: 6px;
+            width: 90%;
+            max-width: 380px;
+            box-shadow: 0 10px 25px rgba(180, 110, 135, 0.2);
+            overflow: hidden;
+            animation: popIn 0.2s ease-out;
+        }
+        @keyframes popIn {
+            from { transform: scale(0.95); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .modal-header {
+            background: linear-gradient(180deg, #ffffff 0%, var(--panel-header) 100%);
+            padding: 9px 13px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--primary-deep);
+            font-weight: bold;
+            font-size: 11px;
+            text-transform: uppercase;
+        }
+        .modal-close-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 16px;
+            font-weight: bold;
+            line-height: 1;
+        }
+        .modal-close-btn:hover {
+            color: var(--primary-deep);
+        }
+        .modal-body {
+            padding: 18px;
+            font-size: 12px;
+        }
+
+        /* --- SEARCH EASTER EGG BAR --- */
+        .search-modal-box {
+            width: 90%;
+            max-width: 480px;
+            background: #ffffff;
+            border: 2px solid var(--primary-dark);
+            border-radius: 8px;
+            box-shadow: 0 12px 35px rgba(180, 110, 135, 0.25);
+            overflow: hidden;
+            animation: popIn 0.2s ease-out;
+        }
+        .search-input-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 16px;
+            background: #fff8fa;
+            border-bottom: 1px solid var(--border-color);
+        }
+        body.trans-theme .search-input-wrap {
+            background: #f4fbff;
+        }
+        .search-input-wrap input {
+            flex: 1;
+            border: 1px solid var(--border-color);
+            background: #ffffff;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-family: inherit;
+            color: var(--text-main);
+            outline: none;
+        }
+        .search-input-wrap input:focus {
+            border-color: var(--primary-deep);
+        }
+        .cheat-hints {
+            padding: 12px 16px;
+            font-size: 11px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+        .cheat-hints code {
+            background: #fff0f5;
+            padding: 2px 5px;
+            border-radius: 3px;
+            color: var(--primary-deep);
+            font-weight: bold;
+            font-family: 'Courier New', monospace;
+        }
+        body.trans-theme .cheat-hints code {
+            background: #e6f7ff;
+        }
+
+        /* --- EASTER EGG: CAKE BURST POPUP --- */
+        #cake-easter-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 12000;
+            pointer-events: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            transition: opacity 0.8s ease;
+        }
+        .pixel-cake-hero {
+            width: 140px;
+            height: 140px;
+            image-rendering: pixelated;
+            animation: zoomBounce 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            filter: drop-shadow(0 10px 25px rgba(226, 73, 118, 0.45));
+        }
+        @keyframes zoomBounce {
+            0% { transform: scale(0) rotate(-15deg); opacity: 0; }
+            70% { transform: scale(1.15) rotate(5deg); opacity: 1; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+        .cake-easter-text {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 14px;
+            color: #b35674;
+            background: #ffffff;
+            border: 2px solid #f5b9cb;
+            padding: 8px 16px;
+            border-radius: 20px;
+            margin-top: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            animation: zoomBounce 0.7s ease-out forwards;
+        }
+
+        /* Canvas Confetti */
+        #confettiCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 11999;
+        }
+
+        /* Toast Alert */
+        #toast {
+            visibility: hidden;
+            min-width: 200px;
+            background: #ffffff;
+            color: var(--primary-deep);
+            text-align: center;
+            border: 1px solid var(--primary-dark);
+            border-radius: 4px;
+            padding: 10px 16px;
+            position: fixed;
+            z-index: 10000;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            font-size: 12px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(220, 150, 175, 0.25);
+        }
+        #toast.show {
+            visibility: visible;
+            animation: fadein 0.3s, fadeout 0.3s 2.2s;
+        }
+        @keyframes fadein { from { bottom: 15px; opacity: 0; } to { bottom: 30px; opacity: 1; } }
+        @keyframes fadeout { from { bottom: 30px; opacity: 1; } to { bottom: 15px; opacity: 0; } }
+
+        @media (max-width: 800px) {
+            .profile-layout {
+                grid-template-columns: 1fr;
+            }
+            .vista-content-grid {
+                grid-template-columns: 1fr;
+            }
+            .forum-container {
+                padding: 0 10px;
+            }
         }
     </style>
 </head>
 <body>
 
-    <div id="cursor"></div>
-    <div id="cursor-dot"></div>
-    <div id="nebula"></div>
-    <div id="data-rain"></div>
-    <div class="noise"></div>
+    <!-- CONFETTI CANVAS FOR EASTER EGGS -->
+    <canvas id="confettiCanvas"></canvas>
 
-    <nav>
-        <div class="nav-item hover-text" data-text="mohammad">mohammad</div>
-        <div style="display:flex; gap:20px; align-items:center;">
-            <div class="nav-item hover-text" data-text="Bahrain / 2026">Bahrain / 2026</div>
+    <!-- TOP NAVIGATION BAR -->
+    <nav class="forum-nav">
+        <div class="nav-inner">
+            <div class="nav-logo"><span>yudafa</span></div>
+            <ul class="nav-links">
+                <li id="nav-forum"><a href="javascript:void(0)" onclick="goToHome()"><i class="fa fa-home"></i> Forum</a></li>
+                <li id="nav-members" class="active"><a href="javascript:void(0)" onclick="goToProfile()"><i class="fa fa-user"></i> Members</a></li>
+                <li id="nav-search"><a href="javascript:void(0)" onclick="openSearchModal()"><i class="fa fa-search"></i> Search</a></li>
+                <li id="nav-msg"><a href="javascript:void(0)" onclick="goToMessages()"><i class="fa fa-envelope"></i> <span id="msg-nav-text">Messages</span> <span id="msg-badge" class="msg-badge">(1)</span></a></li>
+            </ul>
         </div>
     </nav>
 
-    <div class="main-scroller">
-        
-        <div class="section active" id="sec1">
-            <div class="flashcard">
-                <h1 class="hover-text" data-text="mohammad">mohammad</h1>
-                <div class="typewriter"><span id="type-target"></span><span class="cursor-blink"></span></div>
-                <button class="scroll-down hover-trigger" onclick="document.getElementById('sec2').scrollIntoView();">↓</button>
-            </div>
-        </div>
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb-bar" id="page-breadcrumb">
+        <a href="javascript:void(0)" onclick="goToHome()">Forum</a> &raquo; <a href="javascript:void(0)" onclick="goToProfile()">Registered Members</a> &raquo; <strong>yudafa</strong>
+    </div>
 
-        <div class="section" id="sec2">
-            <div class="flashcard">
-                <h1 class="hover-text" data-text="Profile">Profile</h1>
-                <p>14, based in Bahrain.<br>Slowly experimenting with blender.</p>
-                <button class="scroll-down hover-trigger" onclick="document.getElementById('sec3').scrollIntoView();">↓</button>
-            </div>
-        </div>
+    <!-- MAIN CONTAINER -->
+    <div class="forum-container">
 
-        <div class="section" id="sec3">
-            <div class="flashcard">
-                <h1 class="hover-text" data-text="Interests">Interests</h1>
-                <div class="btn-group">
-                    <button class="action-btn mag-btn hover-trigger" onclick="openOverlay('geo-overlay')">
-                        <span style="font-weight:600;"><i class="fas fa-tv" style="margin-right:10px; opacity:0.6;"></i> TV / Anime</span>
-                        <span>→</span>
-                    </button>
+        <!-- VIEW 1: FORUM HOMEPAGE (WINDOWS VISTA "About Yudafa" WINDOW) -->
+        <div id="home-section" class="home-view">
+            <div class="vista-window">
                 
-                    <button class="action-btn mag-btn hover-trigger" onclick="openOverlay('ai-overlay')">
-                        <span style="font-weight:600;"><i class="fas fa-gamepad" style="margin-right:10px; opacity:0.6;"></i> Games</span>
-                        <span>→</span>
-                    </button>
+                <div class="vista-titlebar">
+                    <div class="vista-title-left">
+                        <i class="fa-solid fa-window-maximize"></i>
+                        <span>About Yudafa</span>
+                    </div>
+                    <div class="vista-controls">
+                        <button class="vista-btn" title="Minimize">&#8211;</button>
+                        <button class="vista-btn" title="Maximize">&#9633;</button>
+                        <button class="vista-btn close" title="Close" onclick="goToProfile()">&#10005;</button>
+                    </div>
+                </div>
+
+                <div class="vista-body-frame">
+                    
+                    <div class="vista-toolbar">
+                        <button class="btn-forum" style="padding: 2px 7px;" onclick="goToProfile()" title="Back to profile"><i class="fa fa-arrow-left"></i></button>
+                        <div class="vista-address-bar">
+                            <i class="fa-regular fa-folder-open"></i>
+                            <span>Computer &raquo; Yudafa &raquo; Personal Info &raquo; about.yud</span>
+                        </div>
+                    </div>
+
+                    <div class="vista-content-grid">
+                        
+                        <aside class="vista-left-panel">
+                            <div class="vista-groupbox">
+                                <div class="vista-groupbox-title">
+                                    <i class="fa-solid fa-compass"></i> Navigation
+                                </div>
+                                <ul class="vista-links-list">
+                                    <li><a href="javascript:void(0)" onclick="goToProfile()"><i class="fa-solid fa-user"></i> Member Profile</a></li>
+                                    <li><a href="javascript:void(0)" onclick="goToMessages()"><i class="fa-solid fa-envelope"></i> <span id="side-msg-label">Inbox (1)</span></a></li>
+                                    <li><a href="https://x.com/yudafa_" target="_blank"><i class="fa-brands fa-x-twitter"></i> Twitter / X</a></li>
+                                    <li><a href="https://www.tiktok.com/@yud.afa" target="_blank"><i class="fa-brands fa-tiktok"></i> TikTok</a></li>
+                                    <li><a href="https://anilist.co/user/yudafa" target="_blank"><i class="fa-solid fa-play"></i> AniList</a></li>
+                                </ul>
+                            </div>
+
+                            <div class="vista-groupbox">
+                                <div class="vista-groupbox-title">
+                                    <i class="fa-solid fa-heart"></i> System Info
+                                </div>
+                                <div style="font-size: 11px; color: var(--text-muted); line-height: 1.6;">
+                                    OS: Windows Vista Aero<br>
+                                    Skin: Soft Palette<br>
+                                    Location: Bahrain<br>
+                                    Status: Online
+                                </div>
+                            </div>
+                        </aside>
+
+                        <main class="vista-main-stage">
+                            <div class="vista-hero">
+                                <div class="vista-hero-icon">
+                                    <i class="fa-solid fa-id-card"></i>
+                                </div>
+                                <div class="vista-hero-text">
+                                    <h1>About Yudafa</h1>
+                                    <p>Personal archive &bull; Welcome to my desktop space</p>
+                                </div>
+                            </div>
+
+                            <div class="vista-section-card">
+                                <h4><i class="fa-solid fa-comment-dots"></i> Note From User</h4>
+                                <p style="margin: 0; line-height: 1.6; color: var(--text-main);">
+                                    Hi, I was bored so decided to make this and uhm yeah
+                                </p>
+                            </div>
+
+                            <div class="vista-section-card">
+                                <h4><i class="fa-solid fa-thumbtack"></i> Pins</h4>
+                                <div class="pins-grid">
+                                    <div class="pin-item" onclick="openLightbox('https://i.pinimg.com/736x/2b/0a/b5/2b0ab5813f2fa24090155e0fef7f3792.jpg')">
+                                        <img src="https://i.pinimg.com/736x/2b/0a/b5/2b0ab5813f2fa24090155e0fef7f3792.jpg" alt="Pin 1">
+                                    </div>
+                                    <div class="pin-item" onclick="openLightbox('https://i.pinimg.com/736x/43/8b/78/438b7879d637f3f5e5352ccf75c81628.jpg')">
+                                        <img src="https://i.pinimg.com/736x/43/8b/78/438b7879d637f3f5e5352ccf75c81628.jpg" alt="Pin 2">
+                                    </div>
+                                    <div class="pin-item" onclick="openLightbox('https://i.pinimg.com/736x/32/c2/22/32c2228a97d8347a94404c7fb34c22f5.jpg')">
+                                        <img src="https://i.pinimg.com/736x/32/c2/22/32c2228a97d8347a94404c7fb34c22f5.jpg" alt="Pin 3">
+                                    </div>
+                                    <div class="pin-item" onclick="openLightbox('https://i.pinimg.com/1200x/ce/c0/c3/cec0c3bac03b8bf8763c319e4847c999.jpg')">
+                                        <img src="https://i.pinimg.com/1200x/ce/c0/c3/cec0c3bac03b8bf8763c319e4847c999.jpg" alt="Pin 4">
+                                    </div>
+                                </div>
+                            </div>
+                        </main>
+
+                    </div>
+
+                    <div class="vista-statusbar">
+                        <span>4 items in Pins</span>
+                        <span>State: Ready</span>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- VIEW 2: MESSAGES INBOX VIEW -->
+        <div id="messages-section" class="inbox-view">
+            <div class="vista-window">
                 
-                    <button class="action-btn mag-btn hover-trigger" onclick="openOverlay('debate-overlay')">
-                        <span style="font-weight:600;"><i class="fas fa-layer-group" style="margin-right:10px; opacity:0.6;"></i> Hobbies</span>
-                        <span>→</span>
-                    </button>
+                <div class="vista-titlebar">
+                    <div class="vista-title-left">
+                        <i class="fa-solid fa-envelope-open-text"></i>
+                        <span id="inbox-titlebar-text">Inbox - 1 Message</span>
+                    </div>
+                    <div class="vista-controls">
+                        <button class="vista-btn" title="Minimize">&#8211;</button>
+                        <button class="vista-btn" title="Maximize">&#9633;</button>
+                        <button class="vista-btn close" title="Close" onclick="goToProfile()">&#10005;</button>
+                    </div>
                 </div>
-                <button class="scroll-down hover-trigger" onclick="document.getElementById('sec4').scrollIntoView();">↓</button>
+
+                <div class="vista-body-frame">
+                    
+                    <div class="vista-toolbar">
+                        <button class="btn-forum" style="padding: 2px 7px;" onclick="goToProfile()" title="Back to profile"><i class="fa fa-arrow-left"></i></button>
+                        <div class="vista-address-bar">
+                            <i class="fa-solid fa-envelope"></i>
+                            <span>Inbox &raquo; Messages &raquo; Welcome.msg</span>
+                        </div>
+                    </div>
+
+                    <div class="vista-content-grid">
+                        
+                        <aside class="vista-left-panel">
+                            <div class="vista-groupbox">
+                                <div class="vista-groupbox-title">
+                                    <i class="fa-solid fa-paper-plane"></i> Sender Address
+                                </div>
+                                <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+                                    <div style="width:28px; height:28px; border-radius:4px; overflow:hidden; border:1px solid var(--border-color);">
+                                        <img src="https://i.imgur.com/9WGX4Og.gif" alt="yudafa pfp" style="width:100%; height:100%; object-fit:cover;">
+                                    </div>
+                                    <div>
+                                        <strong style="color:var(--primary-deep);">yudafa</strong><br>
+                                        <span style="font-size:10px; color:var(--text-muted);">Site Creator</span>
+                                    </div>
+                                </div>
+                                <div id="inbox-priority-status" style="font-size:10px; color:var(--text-muted); line-height:1.5;">
+                                    Status: Direct Mail<br>
+                                    Priority: High 🎀
+                                </div>
+                            </div>
+
+                            <div class="vista-groupbox">
+                                <div class="vista-groupbox-title">
+                                    <i class="fa-solid fa-folder"></i> Folders
+                                </div>
+                                <ul class="vista-links-list">
+                                    <li><a href="javascript:void(0)" style="font-weight:bold; color:var(--primary-deep);"><i class="fa-solid fa-inbox"></i> Inbox</a></li>
+                                    <li><a href="javascript:void(0)"><i class="fa-regular fa-paper-plane"></i> Sent Items</a></li>
+                                    <li><a href="javascript:void(0)"><i class="fa-regular fa-trash-can"></i> Trash</a></li>
+                                </ul>
+                            </div>
+                        </aside>
+
+                        <main class="vista-main-stage">
+                            <div class="vista-hero">
+                                <div class="vista-hero-icon">
+                                    <i class="fa-solid fa-envelope-open"></i>
+                                </div>
+                                <div class="vista-hero-text">
+                                    <h1>Private Message</h1>
+                                    <p>From: <strong>yudafa</strong> &bull; Received</p>
+                                </div>
+                            </div>
+
+                            <div class="vista-section-card" style="background:#ffffff;">
+                                <h4><i class="fa-solid fa-quote-left"></i> Message Content</h4>
+                                <div style="font-size: 13px; line-height: 1.8; color: var(--text-main); padding: 6px 2px;">
+                                    Hi! Welcome to my cutecore forum-inspired profile page!
+                                </div>
+                            </div>
+
+                            <div style="display:flex; gap:8px;">
+                                <button class="btn-forum btn-primary-forum" onclick="openContactModal()">
+                                    <i class="fa-solid fa-reply"></i> Reply via Email
+                                </button>
+                                <button id="mark-read-btn" class="btn-forum" onclick="markMessageAsRead()">
+                                    <i class="fa-solid fa-check"></i> Mark as Read
+                                </button>
+                            </div>
+                        </main>
+
+                    </div>
+
+                    <div class="vista-statusbar">
+                        <span id="inbox-count-footer">Message 1 of 1</span>
+                        <span id="inbox-read-footer">State: Unread</span>
+                    </div>
+
+                </div>
+
             </div>
         </div>
 
-        <div class="section" id="sec4">
-            <div class="flashcard">
-                <h1 class="hover-text" data-text="Reputation">Reputation</h1>
-                <div class="btn-group">
-                    <div class="review-card mag-btn hover-trigger" onclick="window.open('https://yudafa.github.io', '_blank')">
-                        <span class="review-text">"Uhm, amazing person."</span>
-                        <span class="review-author">via yudafa.github.io ↗</span>
-                    </div>
-                    <div class="review-card mag-btn hover-trigger" onclick="window.open('https://todouro.github.io/', '_blank')">
-                        <span class="review-text">"Very inspiring patriotic teen."</span>
-                        <span class="review-author">via todouro.github.io ↗</span>
-                    </div>
-                </div>
-                <button class="scroll-down hover-trigger" onclick="document.getElementById('sec5').scrollIntoView();">↓</button>
-            </div>
-        </div>
+        <!-- VIEW 3: PROFILE VIEW -->
+        <div id="profile-section" class="profile-layout">
 
-        <div class="section" id="sec5">
-            <div class="flashcard">
-                <h1 class="hover-text" data-text="Contact">Contact</h1>
-                <div class="btn-group">
-                    <a href="#" class="action-btn mag-btn hover-trigger">
-                        <span style="font-weight:600;"><i class="fab fa-discord" style="margin-right:10px;"></i> Discord</span>
-                        <span style="opacity:0.5; font-size:0.8rem;">@yudafao</span>
-                    </a>
-                    <a href="#" class="action-btn mag-btn hover-trigger">
-                        <span style="font-weight:600;"><i class="fa-brands fa-tiktok" style="margin-right:10px;"></i> TikTok</span>
-                        <span style="opacity:0.5; font-size:0.8rem;">@mohd.dhom25</span>
-                    </a>
+            <!-- SIDEBAR INFO PANEL -->
+            <aside class="profile-sidebar">
+                <div class="panel">
+                    <div class="panel-header">
+                        <span>User Credentials</span>
+                        <span style="color: #2e8857;">Online</span>
+                    </div>
+                    <div class="panel-body">
+                        <div class="avatar-wrap">
+                            <div class="avatar-box">
+                                <img src="https://i.imgur.com/9WGX4Og.gif" alt="yudafa pfp">
+                            </div>
+                            <div class="user-status">&bull; ONLINE NOW</div>
+                            <div class="username-title">
+                                <h2>yudafa</h2>
+                                <span class="user-badge">ユダファ</span>
+                            </div>
+                        </div>
+
+                        <!-- STATS TABLE -->
+                        <table class="stats-table">
+                            <tr>
+                                <td>Timezone:</td>
+                                <td>UTC+3 (Bahrain)</td>
+                            </tr>
+                            <tr>
+                                <td>Profile Views:</td>
+                                <td>18,492</td>
+                            </tr>
+                            <tr>
+                                <td>Credits:</td>
+                                <td style="color: var(--primary-deep);">42,850</td>
+                            </tr>
+                            <tr>
+                                <td>Pawns:</td>
+                                <td style="color: var(--primary-deep);">8,000,000,000+</td>
+                            </tr>
+                            <tr>
+                                <td>Status:</td>
+                                <td style="color: #2e8857;">Active / Idling</td>
+                            </tr>
+                        </table>
+
+                        <div style="display: flex; gap: 6px; margin-top: 14px;">
+                            <button class="btn-forum btn-primary-forum" style="flex:1; justify-content:center;" onclick="openContactModal()">
+                                <i class="fa fa-envelope"></i> Contact Me!
+                            </button>
+                            <button id="discord-copy-btn" class="btn-forum" style="justify-content:center; width:36px;" title="Copy Discord User" onclick="copyDiscordUser()">
+                                <i class="fa-solid fa-user-plus"></i>
+                            </button>
+                        </div>
+                    </div>
                 </div>
-                <button class="scroll-down hover-trigger" style="font-size:1rem; opacity:0.5;" onclick="document.getElementById('sec1').scrollIntoView();">↑ Return</button>
-            </div>
+
+                <!-- CONTACT PANEL (I'M ALSO ON) -->
+                <div class="panel">
+                    <div class="panel-header">I'M ALSO ON</div>
+                    <div class="panel-body" style="padding: 10px 14px;">
+                        <div style="margin-bottom: 8px;">
+                            <i class="fa-brands fa-x-twitter" style="color:var(--primary-deep); width:18px;"></i>
+                            <strong>X:</strong> 
+                            <a href="https://x.com/yudafa_" target="_blank" style="color:var(--primary-deep); text-decoration:none; font-weight:bold;">@yudafa_</a>
+                        </div>
+                        <div style="margin-bottom: 8px;">
+                            <i class="fa-brands fa-tiktok" style="color:var(--primary-deep); width:18px;"></i>
+                            <strong>TikTok:</strong> 
+                            <a href="https://www.tiktok.com/@yud.afa" target="_blank" style="color:var(--primary-deep); text-decoration:none; font-weight:bold;">@yud.afa</a>
+                        </div>
+                        <div>
+                            <i class="fa-solid fa-play" style="color:var(--primary-deep); width:18px;"></i>
+                            <strong>AniList:</strong> 
+                            <a href="https://anilist.co/user/yudafa" target="_blank" style="color:var(--primary-deep); text-decoration:none; font-weight:bold;">yudafa</a>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- MAIN TABS & POSTS -->
+            <main>
+                <div class="profile-tabs">
+                    <a href="javascript:void(0)" class="tab-item active" onclick="switchTab(this, 'about-tab')"><i class="fa fa-address-card"></i> About Me</a>
+                    <a href="javascript:void(0)" class="tab-item" onclick="switchTab(this, 'rep-tab')"><i class="fa fa-thumbs-up"></i> Reputation / Vouches</a>
+                    <a href="javascript:void(0)" class="tab-item" onclick="switchTab(this, 'activity-tab')"><i class="fa fa-gamepad"></i> Hobbies & Games</a>
+                </div>
+
+                <div class="tab-content-panel">
+
+                    <!-- TAB 1: ABOUT ME -->
+                    <div id="about-tab" class="tab-pane">
+                        <div class="post-block">
+                            <div class="post-block-title">
+                                <span><i class="fa fa-info-circle"></i> Member Bio / Introduction</span>
+                                <span style="font-weight:normal; color:#9c858e;">Thread Post #1</span>
+                            </div>
+                            <div class="post-inner">
+                                <p style="margin-top:0;">
+                                    Hey everyone, welcome to my profile page! Based in <strong>Bahrain</strong>.
+                                </p>
+
+                                <div class="sig-container">
+                                    <div class="sig-title">next content</div>
+                                    <div class="bb-quote">
+                                        <span class="quote-author">Quote:</span>
+                                        yada yada
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: REPUTATION / VOUCHES -->
+                    <div id="rep-tab" class="tab-pane" style="display:none;">
+                        <div class="post-block">
+                            <div class="post-block-title">
+                                <span><i class="fa fa-check-circle" style="color:#2e8857;"></i> Positive Feedback (+2)</span>
+                                <span>vouch_thread_id=2026</span>
+                            </div>
+                            <div class="post-inner">
+                                <div class="bb-quote">
+                                    <span class="quote-author">from todouro.github.io</span>
+                                    Uhm, amazing person
+                                </div>
+                                <div class="bb-quote">
+                                    <span class="quote-author">from meshahid973.github.io</span>
+                                    Very inspiring patriotic teen
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: HOBBIES & GAMES -->
+                    <div id="activity-tab" class="tab-pane" style="display:none;">
+                        <div class="post-block">
+                            <div class="post-block-title">
+                                <span><i class="fa fa-gamepad"></i> Games Played</span>
+                            </div>
+                            <div class="post-inner">
+                                <div class="tag-grid">
+                                    <div class="tag-cell"><i class="fa-solid fa-futbol"></i> FC 26</div>
+                                    <div class="tag-cell"><i class="fa-solid fa-cube"></i> Minecraft</div>
+                                    <div class="tag-cell"><i class="fa-solid fa-robot"></i> Roblox</div>
+                                    <div class="tag-cell"><i class="fa-solid fa-user-astronaut"></i> Among Us</div>
+                                    <div class="tag-cell"><i class="fa-solid fa-car"></i> Assetto Corsa</div>
+                                    <div class="tag-cell"><i class="fa-solid fa-truck-monster"></i> BeamNG</div>
+                                    <div class="tag-cell"><i class="fa-solid fa-hammer"></i> Teardown</div>
+                                    <div class="tag-cell"><i class="fa-solid fa-shield-halved"></i> Marvel Rivals</div>
+                                    <div class="tag-cell"><i class="fa-solid fa-dragon"></i> Blue Protocol</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="post-block">
+                            <div class="post-block-title">
+                                <span><i class="fa fa-heart"></i> Hobbies & Free Time</span>
+                            </div>
+                            <div class="post-inner">
+                                <div class="tag-grid">
+                                    <div class="tag-cell"><i class="fa-solid fa-flag"></i> Vexillology</div>
+                                    <div class="tag-cell"><i class="fa-solid fa-baseball-bat-ball"></i> Badminton</div>
+                                    <div class="tag-cell"><i class="fa-solid fa-futbol"></i> Football</div>
+                                    <div class="tag-cell"><i class="fa-brands fa-pinterest"></i> Pinterest</div>
+                                    <div class="tag-cell"><i class="fa-brands fa-reddit"></i> Reddit</div>
+                                    <div class="tag-cell"><i class="fa-solid fa-tv"></i> Anime</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </main>
         </div>
 
     </div>
 
-    <div id="geo-overlay" class="overlay">
-        <div class="overlay-content">
-            <div class="overlay-header">
-                <h2 class="overlay-title">TV / Anime</h2>
-                <button class="close-btn" onclick="closeAll()">Close</button>
+    <!-- SEARCH & CHEAT CODES MODAL -->
+    <div id="search-modal" class="modal-overlay" onclick="closeSearchModal(event)">
+        <div class="search-modal-box" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <span><i class="fa-solid fa-terminal" style="color:var(--primary-deep); margin-right:6px;"></i> Forum Terminal Search</span>
+                <button class="modal-close-btn" onclick="closeSearchModal()">&times;</button>
             </div>
-            <div class="grid-cards">
-                <div class="info-card mag-btn hover-trigger" style="cursor:pointer;" onclick="revealList(this)">
-                    <div class="card-title">Favorite Series</div>
-                    <span class="card-desc click-hint">Click to see ranking →</span>
-                    <div class="hidden-list" style="display:none;">
-                        1- Blue Box<br>2- Demon Slayer<br>3- Attack on Titan<br>4- Sakamoto Days<br>5- Horimiya
-                    </div>
+            <div class="search-input-wrap">
+                <i class="fa-solid fa-magnifying-glass" style="color:var(--primary-deep);"></i>
+                <input type="text" id="cheat-input" placeholder='Find easter eggs! Try typing "cake"' onkeydown="handleSearchKey(event)">
+                <button class="btn-forum btn-primary-forum" onclick="runCheatCode()">Enter</button>
+            </div>
+            <div class="cheat-hints">
+                <strong>Cheat Console:</strong> Discover hidden secrets on this forum!<br>
+                Try typing <code>cake</code>, <code>easter egg</code>, <code>yudafa</code>, or <code>trans</code>.
+            </div>
+        </div>
+    </div>
+
+    <!-- EASTER EGG OVERLAYS -->
+    <div id="cake-easter-overlay">
+        <svg class="pixel-cake-hero" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="27" width="28" height="2" fill="#FFFFFF"/>
+            <rect x="5" y="29" width="22" height="1" fill="#F5B9CB"/>
+            <rect x="5" y="16" width="22" height="11" fill="#FFE0B2"/>
+            <rect x="4" y="14" width="24" height="4" fill="#F48FB1"/>
+            <rect x="6" y="18" width="3" height="3" fill="#FFFFFF"/>
+            <rect x="13" y="18" width="3" height="4" fill="#FFFFFF"/>
+            <rect x="20" y="18" width="3" height="3" fill="#FFFFFF"/>
+            <rect x="8" y="9" width="16" height="6" fill="#FFF3E0"/>
+            <rect x="7" y="7" width="18" height="3" fill="#F06292"/>
+            <rect x="8" y="5" width="4" height="2" fill="#FFFFFF"/>
+            <rect x="14" y="5" width="4" height="2" fill="#FFFFFF"/>
+            <rect x="20" y="5" width="4" height="2" fill="#FFFFFF"/>
+            <rect x="9" y="3" width="3" height="3" fill="#E91E63"/>
+            <rect x="15" y="3" width="3" height="3" fill="#E91E63"/>
+            <rect x="21" y="3" width="3" height="3" fill="#E91E63"/>
+            <rect x="13" y="21" width="6" height="4" fill="#E91E63"/>
+            <rect x="11" y="22" width="2" height="3" fill="#FF80AB"/>
+            <rect x="19" y="22" width="2" height="3" fill="#FF80AB"/>
+        </svg>
+        <div class="cake-easter-text">SWEET CAKE UNLOCKED! 🎂✨</div>
+    </div>
+
+    <!-- PHOTO VIEWER LIGHTBOX -->
+    <div id="lightbox" class="lightbox-overlay" onclick="closeLightbox()">
+        <div class="lightbox-container" onclick="event.stopPropagation()">
+            <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+            <img id="lightbox-img" src="" alt="Enlarged Pin">
+        </div>
+    </div>
+
+    <!-- CONTACT MODAL WINDOW -->
+    <div id="contact-modal" class="modal-overlay" onclick="closeContactModal(event)">
+        <div class="modal-box" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <span><i class="fa fa-envelope" style="color:var(--primary-deep); margin-right:6px;"></i> Send a Message</span>
+                <button class="modal-close-btn" onclick="closeContactModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p style="margin-top:0; color:var(--text-main);">You can reach me directly via email at:</p>
+                <div style="background:#fff4f7; border:1px solid #f6dbe2; padding:10px; border-radius:4px; font-family:'Courier New', monospace; color:var(--primary-deep); font-size:13px; text-align:center; font-weight:bold;">
+                    imyudafa@gmail.com
                 </div>
-                <div class="info-card mag-btn hover-trigger" style="cursor:pointer;" onclick="revealList(this)">
-                    <div class="card-title">Manga</div>
-                    <span class="card-desc click-hint">Click to see top 3 →</span>
-                    <div class="hidden-list" style="display:none;">
-                        1- Blue Box<br>2- Spy X Family<br>3- Kaoru Hana
-                    </div>
-                </div>
             </div>
         </div>
     </div>
-    
-    <div id="ai-overlay" class="overlay">
-        <div class="overlay-content">
-            <div class="overlay-header">
-                <h2 class="overlay-title">Games</h2>
-                <button class="close-btn" onclick="closeAll()">Close</button>
-            </div>
-            <div class="grid-cards">
-                <div class="info-card"><div class="card-title">FC 26</div><div class="card-desc"></div></div>
-                <div class="info-card"><div class="card-title">Among Us</div><div class="card-desc"></div></div>
-                <div class="info-card"><div class="card-title">Minecraft</div><div class="card-desc"></div></div>
-                <div class="info-card"><div class="card-title">Roblox</div><div class="card-desc"></div></div>
-                <div class="info-card"><div class="card-title">Teardown</div><div class="card-desc"></div></div>
-                <div class="info-card"><div class="card-title">Assetto Corsa</div><div class="card-desc"></div></div>
-                <div class="info-card"><div class="card-title">BeamNG</div><div class="card-desc"></div></div>
-                <div class="info-card"><div class="card-title">Marvel Rivals</div><div class="card-desc"></div></div>
-                <div class="info-card"><div class="card-title">Blue Protocol</div><div class="card-desc"></div></div>
-            </div>
-        </div>
-    </div>
-    
-    <div id="debate-overlay" class="overlay">
-        <div class="overlay-content">
-            <div class="overlay-header">
-                <h2 class="overlay-title">Hobbies</h2>
-                <button class="close-btn" onclick="closeAll()">Close</button>
-            </div>
-            <div class="grid-cards">
-                <div class="info-card"><div class="card-title">Blender</div><div class="card-desc"></div></div>
-                <div class="info-card"><div class="card-title">Badminton</div><div class="card-desc"></div></div>
-                <div class="info-card"><div class="card-title">Football</div><div class="card-desc"></div></div>
-                <div class="info-card"><div class="card-title">Pinterest</div><div class="card-desc"></div></div>
-                <div class="info-card"><div class="card-title">Reddit</div><div class="card-desc"></div></div>
-                <div class="info-card"><div class="card-title">Anime</div><div class="card-desc"></div></div>
-            </div>
-        </div>
-    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast">discord user copied</div>
 
     <script>
-        // --- 1. QUANTUM CURSOR ---
-        const cursor = document.getElementById('cursor');
-        const cursorDot = document.getElementById('cursor-dot');
-        let mouseX = 0, mouseY = 0;
-        let cursorX = 0, cursorY = 0;
-
-        document.addEventListener('mousemove', e => {
-            mouseX = e.clientX; mouseY = e.clientY;
-            cursorDot.style.left = mouseX + 'px'; cursorDot.style.top = mouseY + 'px';
-        });
-
-        function animateCursor() {
-            cursorX += (mouseX - cursorX) * 0.15; cursorY += (mouseY - cursorY) * 0.15;
-            cursor.style.left = cursorX + 'px'; cursor.style.top = cursorY + 'px';
-            requestAnimationFrame(animateCursor);
+        // --- PAGE SWITCHER ---
+        function hideAllViews() {
+            document.getElementById('profile-section').style.display = 'none';
+            document.getElementById('home-section').style.display = 'none';
+            document.getElementById('messages-section').style.display = 'none';
+            document.getElementById('nav-forum').classList.remove('active');
+            document.getElementById('nav-members').classList.remove('active');
+            document.getElementById('nav-msg').classList.remove('active');
         }
-        animateCursor();
 
-        document.querySelectorAll('.hover-trigger, .hover-text').forEach(el => {
-            el.addEventListener('mouseenter', () => document.body.classList.add('hovering'));
-            el.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
-        });
+        function goToHome() {
+            hideAllViews();
+            document.getElementById('home-section').style.display = 'block';
+            document.getElementById('nav-forum').classList.add('active');
+            document.getElementById('page-breadcrumb').innerHTML = '<a href="javascript:void(0)" onclick="goToHome()">Forum</a> &raquo; <strong>About Yudafa</strong>';
+        }
 
-        // --- 2. TEXT DECRYPTION ---
-        const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-        document.querySelectorAll('.hover-text').forEach(el => {
-            el.addEventListener('mouseover', event => {
-                let iterations = 0;
-                const originalText = event.target.dataset.text;
-                const interval = setInterval(() => {
-                    event.target.innerText = originalText.split("").map((letter, index) => {
-                        if(index < iterations) return originalText[index];
-                        return letters[Math.floor(Math.random() * 26)];
-                    }).join("");
-                    if(iterations >= originalText.length) clearInterval(interval);
-                    iterations += 1 / 3;
-                }, 30);
+        function goToProfile() {
+            hideAllViews();
+            document.getElementById('profile-section').style.display = 'grid';
+            document.getElementById('nav-members').classList.add('active');
+            document.getElementById('page-breadcrumb').innerHTML = '<a href="javascript:void(0)" onclick="goToHome()">Forum</a> &raquo; <a href="javascript:void(0)" onclick="goToProfile()">Registered Members</a> &raquo; <strong>yudafa</strong>';
+        }
+
+        function goToMessages() {
+            hideAllViews();
+            document.getElementById('messages-section').style.display = 'block';
+            document.getElementById('nav-msg').classList.add('active');
+            document.getElementById('page-breadcrumb').innerHTML = '<a href="javascript:void(0)" onclick="goToHome()">Forum</a> &raquo; <strong>Inbox</strong>';
+        }
+
+        // --- MARK AS READ HANDLER ---
+        function markMessageAsRead() {
+            const badge = document.getElementById('msg-badge');
+            if (badge) badge.style.display = 'none';
+
+            document.getElementById('msg-nav-text').innerText = 'Messages (0)';
+
+            const sideLabel = document.getElementById('side-msg-label');
+            if (sideLabel) sideLabel.innerText = 'Inbox (0)';
+
+            document.getElementById('inbox-titlebar-text').innerText = 'Inbox - 0 Unread Messages';
+            document.getElementById('inbox-read-footer').innerText = 'State: Read';
+
+            const markBtn = document.getElementById('mark-read-btn');
+            markBtn.innerHTML = '<i class="fa-solid fa-envelope-circle-check" style="color:#2e8857;"></i> Read';
+            markBtn.style.pointerEvents = 'none';
+            markBtn.style.opacity = '0.7';
+
+            showToast("Message marked as read!");
+        }
+
+        // --- TAB SWITCHER ---
+        function switchTab(clickedTab, tabId) {
+            document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-pane').forEach(p => p.style.display = 'none');
+            clickedTab.classList.add('active');
+            document.getElementById(tabId).style.display = 'block';
+        }
+
+        // --- LIGHTBOX IMAGE VIEWER ---
+        function openLightbox(url) {
+            document.getElementById('lightbox-img').src = url;
+            document.getElementById('lightbox').style.display = 'flex';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+            document.getElementById('lightbox-img').src = '';
+        }
+
+        // --- CONTACT MODAL ---
+        function openContactModal() {
+            document.getElementById('contact-modal').style.display = 'flex';
+        }
+        function closeContactModal(e) {
+            document.getElementById('contact-modal').style.display = 'none';
+        }
+
+        // --- SEARCH MODAL ---
+        function openSearchModal() {
+            document.getElementById('search-modal').style.display = 'flex';
+            setTimeout(() => document.getElementById('cheat-input').focus(), 50);
+        }
+        function closeSearchModal(e) {
+            document.getElementById('search-modal').style.display = 'none';
+        }
+
+        function handleSearchKey(e) {
+            if (e.key === 'Enter') runCheatCode();
+        }
+
+        // --- TOAST HELPER ---
+        function showToast(text) {
+            const toast = document.getElementById('toast');
+            toast.innerText = text;
+            toast.className = "show";
+            setTimeout(() => { toast.className = toast.className.replace("show", ""); }, 2500);
+        }
+
+        // --- COPY TO CLIPBOARD & ICON SWAP ---
+        let iconTimeout;
+        function copyDiscordUser() {
+            navigator.clipboard.writeText('.yudafa').then(() => {
+                showToast("discord user copied");
+                const btn = document.getElementById('discord-copy-btn');
+                btn.innerHTML = '<i class="fa-solid fa-user-check" style="color:#2e8857;"></i>';
+                clearTimeout(iconTimeout);
+                iconTimeout = setTimeout(() => {
+                    btn.innerHTML = '<i class="fa-solid fa-user-plus"></i>';
+                }, 2000);
             });
-        });
-
-        // --- 3. CLICK EXPLOSION ---
-        document.addEventListener('click', e => {
-            for(let i=0; i<10; i++) {
-                const particle = document.createElement('div');
-                particle.classList.add('particle');
-                document.body.appendChild(particle);
-                const x = e.clientX; const y = e.clientY;
-                particle.style.left = x + 'px'; particle.style.top = y + 'px';
-                const angle = Math.random() * Math.PI * 2;
-                const velocity = Math.random() * 50 + 20;
-                particle.style.setProperty('--dx', Math.cos(angle) * velocity + 'px');
-                particle.style.setProperty('--dy', Math.sin(angle) * velocity + 'px');
-                setTimeout(() => particle.remove(), 600);
-            }
-        });
-
-        // --- 4. FLOATING DATA RAIN ---
-        const rainContainer = document.getElementById('data-rain');
-        function createRain() {
-            const el = document.createElement('div');
-            el.className = 'data-fragment';
-            el.style.left = Math.random() * 100 + '%';
-            el.style.animationDuration = (Math.random() * 10 + 10) + 's';
-            el.innerText = Math.random() > 0.5 ? '0x' + Math.floor(Math.random()*16777215).toString(16) : Math.random().toString(2).substr(2, 8);
-            rainContainer.appendChild(el);
-            setTimeout(() => el.remove(), 20000);
         }
-        setInterval(createRain, 800);
 
-        // --- 5. TYPEWRITER ---
-        const text = "About me";
-        const typeTarget = document.getElementById('type-target');
-        let typeIdx = 0;
-        function typeWriter() {
-            if (typeIdx < text.length) {
-                typeTarget.innerHTML += text.charAt(typeIdx);
-                typeIdx++;
-                setTimeout(typeWriter, 50 + Math.random() * 50);
-            }
+        // ==========================================
+        //  EASTER EGG ENGINE
+        // ==========================================
+        const confettiCanvas = document.getElementById('confettiCanvas');
+        const cCtx = confettiCanvas.getContext('2d');
+        let confettiPieces = [];
+        let confettiAnim = null;
+
+        function resizeCanvas() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
         }
-        setTimeout(typeWriter, 1000);
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
 
-        // --- 6. SCROLL GLITCH ---
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                    const card = entry.target.querySelector('.flashcard');
-                    if(card) {
-                        card.classList.remove('glitch-in');
-                        void card.offsetWidth;
-                        card.classList.add('glitch-in');
-                    }
+        function burstConfetti(colors, count = 75) {
+            for (let i = 0; i < count; i++) {
+                confettiPieces.push({
+                    x: window.innerWidth / 2 + (Math.random() - 0.5) * 80,
+                    y: window.innerHeight / 2 + (Math.random() - 0.5) * 80,
+                    vx: (Math.random() - 0.5) * 14,
+                    vy: (Math.random() - 0.5) * 14 - 3,
+                    size: Math.random() * 8 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rot: Math.random() * 360,
+                    rotSpeed: (Math.random() - 0.5) * 10,
+                    alpha: 1,
+                    decay: 0.008 + Math.random() * 0.008
+                });
+            }
+            if (!confettiAnim) updateConfetti();
+        }
+
+        function updateConfetti() {
+            cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            for (let i = confettiPieces.length - 1; i >= 0; i--) {
+                const p = confettiPieces[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.25;
+                p.rot += p.rotSpeed;
+                p.alpha -= p.decay;
+
+                cCtx.save();
+                cCtx.translate(p.x, p.y);
+                cCtx.rotate((p.rot * Math.PI) / 180);
+                cCtx.fillStyle = p.color;
+                cCtx.globalAlpha = Math.max(0, p.alpha);
+                cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+                cCtx.restore();
+
+                if (p.alpha <= 0 || p.y > confettiCanvas.height) {
+                    confettiPieces.splice(i, 1);
                 }
-            });
-        }, { threshold: 0.4 });
-        document.querySelectorAll('.section').forEach(sec => observer.observe(sec));
-
-        // --- UTILS ---
-        function openOverlay(id) { document.getElementById(id).style.display = 'block'; document.body.style.overflow = 'hidden'; }
-        function closeAll() { document.querySelectorAll('.overlay').forEach(o => o.style.display = 'none'); document.body.style.overflow = 'auto'; }
-        
-        function revealList(card) {
-            const list = card.querySelector('.hidden-list');
-            const hint = card.querySelector('.click-hint');
-            if (list.style.display === 'none') {
-                list.style.display = 'block';
-                hint.style.display = 'none';
+            }
+            if (confettiPieces.length > 0) {
+                confettiAnim = requestAnimationFrame(updateConfetti);
             } else {
-                list.style.display = 'none';
-                hint.style.display = 'block';
+                confettiAnim = null;
+                cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
             }
         }
+
+        function runCheatCode() {
+            const input = document.getElementById('cheat-input');
+            const code = input.value.trim().toLowerCase();
+            input.value = "";
+            closeSearchModal();
+
+            // 1. "cake"
+            if (code === 'cake') {
+                const pinkPastels = ['#FEDAE4', '#FDD2E7', '#F5B9CB', '#FFA5B7', '#FFF0F5', '#FFD1DC'];
+                burstConfetti(pinkPastels, 90);
+
+                const overlay = document.getElementById('cake-easter-overlay');
+                overlay.style.display = 'flex';
+                overlay.style.opacity = '1';
+
+                setTimeout(() => {
+                    overlay.style.opacity = '0';
+                    setTimeout(() => { overlay.style.display = 'none'; }, 800);
+                }, 3500);
+            }
+            // 2. "trans" -> Primary: #01D1FF, Secondary: #FFA5B7
+            else if (code === 'trans') {
+                const isTrans = document.body.classList.toggle('trans-theme');
+                const transColors = ['#01D1FF', '#FFA5B7', '#FFFFFF'];
+                burstConfetti(transColors, 80);
+                showToast(isTrans ? "Trans Theme Active! 🏳️‍⚧️" : "Theme Reset to Default!");
+            }
+            // 3. "reset" or "default"
+            else if (code === 'reset' || code === 'default') {
+                document.body.classList.remove('trans-theme');
+                showToast("Theme Reset to Default!");
+            }
+            // 4. "easter egg"
+            else if (code === 'easter egg') {
+                burstConfetti(['#ffccd5', '#d0f4de', '#c5e2ff', '#fedae4', '#ffe5d9'], 100);
+                showToast("Secret unlocked: You found the cutecore vault! 🎀");
+            }
+            // 5. "yudafa"
+            else if (code === 'yudafa') {
+                burstConfetti(['#FEDAE4', '#f5b9cb', '#ffffff'], 60);
+                showToast("ユダファ confirmed: Welcome to the inner circle! 👑");
+            }
+            // Not recognized
+            else if (code !== '') {
+                showToast(`No secret for "${code}"! Try "cake" or "trans"`);
+            }
+        }
+
+        // Close on escape key
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeLightbox();
+                closeContactModal();
+                closeSearchModal();
+            }
+        });
     </script>
 </body>
 </html>
